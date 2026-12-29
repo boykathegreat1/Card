@@ -1,0 +1,10 @@
+{
+  "name": "Card Scanner",
+  "short_name": "Card",
+  "start_url": "/Card/index.html",
+  "scope": "/Card/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0a7d3b",
+  "icons": []
+}
