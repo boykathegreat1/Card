@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card Scanner</title>
+<link rel="manifest" href="manifest.json">
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body style="font-family:sans-serif;padding:16px">
+<h2>የካርድ ስካነር</h2>
+<input type="file" id="pic" accept="image/*" capture="environment">
+<p id="status"></p>
+<input id="code" placeholder="ቁጥሩ እዚህ ይታያል" style="font-size:20px;width:100%">
+<br><br>
+<a id="call" href="#" style="font-size:20px">ቻርጅ አድርግ</a>
+<script>
+const pic = document.getElementById('pic');
+const code = document.getElementById('code');
+const call = document.getElementById('call');
+function update() {
+  const digits = code.value.replace(/\D/g, '');
+  call.href = 'tel:*805*' + digits + '%23';
+}
+code.addEventListener('input', update);
+pic.addEventListener('change', async () => {
+  document.getElementById('status').textContent = 'እያነበበ ነው...';
+  const r = await Tesseract.recognize(pic.files[0], 'eng');
+  const m = r.data.text.replace(/[\s-]/g, '').match(/\d{12,16}/);
+  code.value = m ? m[0] : '';
+  document.getElementById('status').textContent = m ? 'ተገኘ፣ በደንብ ፈትሽ' : 'አልተገኘም፣ በእጅ ጻፍ';
+  update();
+});
+</script>
+</body>
+</html>
